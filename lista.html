@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        li {
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .concluida {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lista de Tarefas</h1>
+
+    <form id="form-tarefa">
+        <input type="text" id="nome-tarefa" placeholder="Digite uma tarefa" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <ul id="lista-tarefas"></ul>
+
+    <script>
+        $(document).ready(function() {
+
+            $('#form-tarefa').on('submit', function(e) {
+                e.preventDefault();
+
+                const nomeTarefa = $('#nome-tarefa').val();
+
+                if (nomeTarefa !== '') {
+                    $('#lista-tarefas').append('<li>' + nomeTarefa + '</li>');
+                    $('#nome-tarefa').val('');
+                }
+            });
+
+            $('#lista-tarefas').on('click', 'li', function() {
+                $(this).toggleClass('concluida');
+            });
+
+        });
+    </script>
+
+</body>
+</html>
